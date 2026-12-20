@@ -1,0 +1,480 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowers for RECIPIENT</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 43%,#242012 0%,#100e15 44%,#07070c 85%);color:#fff3eb;background-attachment:fixed;text-align:center;font-family:Georgia,serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative}
+.bouquet{height:100vh;height:100dvh}
+.letter{min-height:100vh;min-height:100svh;display:grid;place-items:center}
+.envelope{
+ position:relative;width:min(84vw,520px,58svh);height:auto;aspect-ratio:1.56;
+ perspective:1400px;border-radius:6px;background:linear-gradient(#af7541,#ebc68a);
+ box-shadow:0 24px 70px #0009,0 0 64px #ffcb4514;
+ transition:transform 1.1s ease .25s;
+}
+.envelope span,.envelope .paper{position:absolute;display:block}
+.paper{
+ z-index:1;left:4%;width:92%;top:5%;height:90%;border-radius:3px;
+ background:linear-gradient(125deg,#fffdf2,#fff4d7 75%,#f2dfb8);
+ box-shadow:0 2px 12px #61330133;
+ transition:top 1s ease,height 1s ease;
+}
+.toggle{position:absolute;inset:0;z-index:4;color:#75421f;font:italic 16px Georgia,serif}
+.open .toggle{top:61%;height:39%}
+.message{position:absolute;inset:8% 6% 20%;padding:0 4%;overflow:auto;
+ color:#482e23;text-align:left;font:clamp(16px,2svh,19px)/1.55 Georgia,serif;
+ scrollbar-width:thin;scrollbar-color:#c79352 transparent;
+ visibility:hidden;opacity:0;transition:opacity .2s}
+.open .message{visibility:visible;opacity:1;transition-delay:1.3s}
+.message p{margin:0 0 1em}
+.message p:last-child{margin:0}
+.message strong{color:#813d28;font-style:italic;font-size:1.12em}
+@media(prefers-reduced-motion:reduce){.message{transition:none!important}}
+.paper::before{content:"";position:absolute;inset:4%;border:1px solid #b78d4866}
+.pocket{inset:0;z-index:2;overflow:hidden;border-radius:5px;
+ background:linear-gradient(105deg,#f8e1ad,#ebc691);
+ clip-path:polygon(0 0,50% 61%,100% 0,100% 100%,0 100%)}
+.pocket::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(#e6bd81,#fff0c9);
+ clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.flap{inset:0;z-index:3;transform-origin:top;pointer-events:none;
+ filter:drop-shadow(0 3px 3px #6b3c142e);
+ transition:transform .85s ease .95s,z-index 0s 1.37s}
+.flap::before{content:"";position:absolute;inset:0;
+ background:linear-gradient(#fff4d6,#f1d39d);
+ clip-path:polygon(0 0,100% 0,52% 61%,50% 62%,48% 61%)}
+.seal{left:41%;top:46%;width:18%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 35% 25%,#ffde84,#c27a18 65%,#ffcb56);
+ box-shadow:0 3px 6px #67340066,inset 0 0 0 3px #efb946;
+ transition:opacity .22s 1.6s}
+.seal svg{width:72%;margin:14%;fill:#985514;filter:drop-shadow(0 1px 0 #ffe193)}
+.hint{top:114%;width:100%;font:italic 19px Georgia,serif;color:#ffe6ad;
+ transition:opacity .25s 1.45s}
+.envelope.open{transform:translateY(65%);transition-delay:.45s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0;
+ transition:transform .85s ease,z-index 0s .42s}
+.envelope.open .paper{top:-134%;height:166%;transition-delay:.78s}
+.envelope.open :is(.seal,.hint){opacity:0;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.envelope,.envelope span{transition:none!important}}
+button{background:none;border:none;padding:0;cursor:pointer;display:block;width:100%;height:100%}
+button:focus-visible{outline:1px dashed gold;outline-offset:-3px}
+#flowers{display:block;width:100%;height:100%}
+#playground{position:fixed;bottom:0;left:0;width:100%;pointer-events:none;image-rendering:pixelated}
+#pet{position:fixed;bottom:0;left:0;touch-action:manipulation;min-height:44px}
+#pet[hidden]{display:none}
+</style>
+<canvas id="sky"></canvas>
+<main>
+<section class="bouquet" aria-label="for dally"><button aria-label="Replay the blooming golden lilies"><canvas id="flowers"></canvas></button></section>
+<section class="letter" aria-label="Letter">
+ <div class="envelope">
+  <button class="toggle" aria-label="Open letter" aria-expanded="false" aria-controls="note"></button>
+  <div class="paper">
+   <article class="message" id="note" tabindex="0" aria-label="Letter from Paoo" aria-hidden="true">
+    <p><strong>My dearest Dally,</strong></p>
+    <p>If I could give you flowers every day, I would. But for now, I made you something that will never wilt, in the color you've always loved.</p>
+    <p>I'm grateful that life has given us another chance to find our way back to each other. I know we're still figuring things out, and that's okay. There's no need to rush something we both want to make right. I hope we continue to grow, understand, and choose each other a little more every day.</p>
+    <p>So here's a little corner of the universe I made just for you&mdash;with your flowers, the stars, and our nanaboo.</p>
+    <p>May it always remind you that somewhere in this world, someone finds joy in loving you, even in the smallest ways.</p>
+    <p><strong>Always,<br>Paoo</strong></p>
+   </article>
+  </div>
+  <span class="pocket"></span>
+  <span class="flap"><span class="seal">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 5 16C-3 6 10 0 16 9 22 0 35 6 27 16Z"/></svg>
+  </span></span>
+  <span class="hint">tap to open</span>
+ </div>
+</section>
+</main>
+<canvas id="playground" aria-hidden="true"></canvas>
+<button hidden id="pet" aria-label="Pet the cat"></button>
+<script>
+function smooth(value){
+ const t=Math.max(0,Math.min(1,value));
+ return t*t*(3-2*t);
+}
+const layers=BOUQUET_DATA;
+const ctx=document.querySelector('#flowers').getContext('2d');
+const sky=document.querySelector('#sky'), stars=sky.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const rand=Math.random;
+const dust=Array.from({length:340},(_,i)=>({
+ x:rand(),y:rand(),r:rand(),phase:rand()*6.28,
+ color:['#fff7dc','#ffcb62','#fffdf6','#ffad55'][i%4]
+}));
+let zoom=0,extension=0,viewWidth=0,viewHeight=0;
+function resize(){
+ const width=document.documentElement.clientWidth,height=innerHeight;
+ // Device emulation can temporarily leave no drawable viewport.
+ if(width<1 || height<1){
+   zoom=extension=0;
+   return;
+ }
+ viewWidth=width;
+ viewHeight=height;
+ const scale=Math.min(2,devicePixelRatio || 1);
+ zoom=Math.min(width/984,height/1240);
+ extension=Math.max(0,(height/zoom-1240)*.62);
+ for(const canvas of [sky,ctx.canvas]){
+   const w=Math.round(width*scale),h=Math.round(height*scale);
+   if(canvas.width!==w)canvas.width=w;
+   if(canvas.height!==h)canvas.height=h;
+ }
+ stars.setTransform(scale,0,0,scale,0,0);
+}
+function nightSky(time){
+ stars.clearRect(0,0,viewWidth,viewHeight);
+ const count=Math.min(dust.length,Math.round(125+viewWidth*viewHeight/5300));
+ for(let i=0;i<count;i++){
+   const {x,y,r,phase,color}=dust[i];
+   const X=Math.round(x*viewWidth),Y=Math.round(y*viewHeight);
+   const pulse=.5+.5*Math.sin(time*(1.8+2*r)+phase);
+   stars.fillStyle=color;
+   stars.globalAlpha=.32+.6*pulse;
+   if(i%4){
+     const size=.85+r*1.3;
+     stars.fillRect(X,Y,size,size);
+   }else{
+     const arm=2+r*2+pulse*2;
+     stars.fillRect(X-arm,Y,2*arm+1,1);
+     stars.fillRect(X,Y-arm,1,2*arm+1);
+     stars.fillRect(X-1,Y-1,3,3);
+     stars.globalAlpha=.045+.075*pulse;
+     stars.beginPath();stars.arc(X,Y,arm*1.45,0,Math.PI*2);stars.fill();
+   }
+ }
+}
+resize();
+// Cache the pixel art so every petal can pivot independently at full frame rate.
+function sprite(dots,w,h,ox,oy){
+ const image=document.createElement('canvas');
+ image.width=w; image.height=h;
+ const brush=image.getContext('2d');
+ for(const [x,y,c] of dots){
+   brush.fillStyle='#'+c;
+   brush.fillRect(ox+x*6,oy+y*6,5,5);
+ }
+ return image;
+}
+const stems=layers.stems.map(([x,y,bend,dots,leaves,bud],i)=>({
+ x,y,bend,image:sprite(dots,984,1116,0,0),
+ leaves:leaves.map(([x,y,side,pixels])=>[x,y,side,sprite(pixels,432,216,216,180)]),
+ bud:bud.length ? sprite(bud,240,144,120,120) : null,
+ start:i ? 6.73+(i%4)*.066 : -.08,
+ duration:i ? .57+(176-y)*.0106 : 1.48
+}));
+function tip(stem,age){
+ const t=Math.max(0,Math.min(1,(age-stem.start)/stem.duration));
+ const progress=t*(1.35-.35*t);
+ return [82+(stem.x-82)*progress**1.4+stem.bend*Math.sin(progress*Math.PI),
+         176-(176-stem.y)*progress,progress];
+}
+function grow(stem,age){
+ const [x,y,progress]=tip(stem,age);
+ if(!progress)return;
+ const top=y*6;
+ ctx.drawImage(stem.image,0,top,984,1116-top,0,top,984,1116-top);
+ for(const [lx,ly,side,image] of stem.leaves){
+   if(y>ly)continue;
+   const fraction=(176-ly)/(176-stem.y);
+   const sprout=(1.35-Math.sqrt(1.35**2-1.4*fraction))/.7;
+   const t=smooth((age-stem.start-sprout*stem.duration)/(stem===stems[0] ? 1.16 : .69));
+   if(!t)continue;
+   ctx.save();
+   ctx.translate(lx*6,ly*6);
+   ctx.rotate(-side*.62*(1-t));
+   ctx.scale(t,t);
+   ctx.drawImage(image,-216,-180);
+   ctx.restore();
+ }
+ if(stem.bud && progress>.54){
+   const size=smooth((progress-.54)/.46);
+   ctx.save();
+   ctx.translate(x*6,y*6);
+   ctx.scale(size,size);
+   ctx.drawImage(stem.bud,-120,-120);
+   ctx.restore();
+ }
+}
+const bouquets=layers.flowers.map(([x,y,lean,delay,petals,center])=>({
+ x:x*6,y:y*6,lean,delay,
+ petals:petals.map(([angle,dots])=>[angle,sprite(dots,200,240,100,220)]),
+ center:sprite(center,200,240,100,220)
+}));
+function flower(f,age,index){
+ const stem=stems[index];
+ const [x,y,progress]=tip(stem,age);
+ const growth=index ? smooth((progress-.57)/.43) : smooth((age-.94)/.85);
+ if(!growth)return;
+ ctx.save();
+ ctx.translate(x*6,y*6);
+ ctx.scale(growth,growth);
+ f.petals.forEach(([angle,image],i)=>{
+   const open=smooth((age-f.delay-i*.028)/1.1);
+   // Project each petal from an upright bud into its radial position.
+   const folded=(f.x/6-82)*.009+f.lean*.25+Math.sign(angle)*.055;
+   const lift=Math.cos(open*Math.PI/2)*.72;
+   const spread=Math.sin(open*Math.PI/2)*.95;
+   const dx=Math.sin(folded)*lift+Math.sin(angle)*spread;
+   const dy=Math.cos(folded)*lift+Math.cos(angle)*spread;
+   ctx.save();
+   ctx.rotate(Math.atan2(dx,dy));
+   ctx.transform(.42+.58*open,0,-Math.sign(angle)*.1*Math.sin(Math.PI*open),
+                 Math.hypot(dx,dy),0,0);
+   ctx.drawImage(image,-100,-220);
+   ctx.restore();
+ });
+ const heart=smooth((age-f.delay-.25)/.73);
+ if(heart){
+   ctx.scale(heart,heart);
+   ctx.drawImage(f.center,-100,-220);
+ }
+ ctx.restore();
+}
+
+// On tall screens extend the stalks below the bouquet without stretching petals.
+function lowerStems(age,duration){
+ if(!extension)return;
+ const count=Math.min(2048,Math.ceil(extension/6));
+ const visible=Math.floor(count*Math.min(1,age/duration));
+ const fullness=smooth((age-6.6)/.55);
+ for(let i=0;i<=visible;i++){
+   const t=i/count;
+   const y=1056+extension*(1-t);
+   const x=492+13*Math.sin(t*Math.PI);
+   const width=1+Math.round(4*fullness*(1-t));
+   for(let j=-width;j<=width;j++){
+     ctx.fillStyle=['#31642e','#76ac44','#467e32'][(j+6)%3];
+     ctx.fillRect(x+j*6,y,5,5);
+   }
+ }
+ if(extension<205)return;
+ for(let i=0;i<2;i++){
+   const t=.29+i*.4;
+   const k=smooth((age-t*duration)/.84);
+   if(!k)continue;
+   ctx.save();
+   ctx.translate(492+13*Math.sin(t*Math.PI),1056+extension*(1-t));
+   ctx.scale(k,k);
+   ctx.drawImage(stems[0].leaves[i][3],-216,-180);
+   ctx.restore();
+ }
+}
+// Use the same letter shapes for the falling starlight and final inscription.
+const inscription=document.createElement('canvas');
+inscription.width=800;
+inscription.height=220;
+const pen=inscription.getContext('2d');
+pen.font='italic 148px Georgia, "Times New Roman", serif';
+pen.textAlign='center';
+const gold=pen.createLinearGradient(0,45,0,185);
+gold.addColorStop(0,'#fffbea');
+gold.addColorStop(1,'#ffcc70');
+pen.fillStyle=gold;
+pen.fillText('for dally',400,150);
+const mask=pen.getImageData(0,0,800,220).data;
+const sparks=[];
+for(let y=4;y<220;y+=8){
+ for(let x=4;x<800;x+=8){
+   if(mask[(y*800+x)*4+3]>100)
+     sparks.push([x,y,rand()*6.28,11.4+x*.0013+rand()*.65]);
+ }
+}
+function dedication(age){
+ if(age<11.4)return;
+ const w=ctx.canvas.width,h=ctx.canvas.height;
+ const size=Math.min(w*.79,h*.42,420*w/viewWidth);
+ const gap=h-(1056+extension)*zoom*w/viewWidth;
+ ctx.save();
+ ctx.translate(w/2,gap*.51);
+ ctx.scale(size/800,size/800);
+ ctx.translate(-400,-110);
+ const finish=smooth((age-15.1)/1.15);
+ ctx.fillStyle='#ffdf95';
+ if(finish<1){
+   for(const [x,y,p,start] of sparks){
+     const t=smooth((age-start)/1.35);
+     if(!t)continue;
+     const X=x+Math.sin(p+t*3)*170*(1-t);
+     const Y=y-(250+28*p)*(1-t);
+     ctx.globalAlpha=(1-finish)*Math.min(1,t*4);
+     const block=4+3.3*smooth((t-.68)/.32);
+     ctx.fillRect(X-block/2,Y-block/2,block,block);
+     if(t<.98 && Math.sin(p*7+age*6)>.84){
+       ctx.fillRect(X-10,Y-1,20,2);
+       ctx.fillRect(X-1,Y-10,2,20);
+     }
+   }
+ }
+ ctx.globalAlpha=finish;
+ ctx.shadowColor='#ffbf5355';
+ ctx.shadowBlur=size*.022;
+ ctx.drawImage(inscription,0,0);
+ ctx.restore();
+}
+function draw(now){
+ if(!zoom)return;
+ const time=reduced.matches?0:(now-start)/2000;
+ const elapsed=reduced.matches?20:Math.max(0,(now-start)/1000);
+ const duration=Math.min(.87,extension/610);
+ const age=elapsed<2 ? 2*(elapsed-duration)/(2-duration) : elapsed;
+ nightSky(time);
+ ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+ ctx.save();
+ const scale=zoom*ctx.canvas.width/viewWidth;
+ ctx.translate(ctx.canvas.width/2,ctx.canvas.height);
+ ctx.scale(scale,scale);
+ ctx.translate(-492,-1056-extension);
+ lowerStems(elapsed,duration);
+ if(age<0){ctx.restore();return}
+ ctx.save();
+ ctx.translate(492,1056);
+ ctx.rotate(.011*Math.sin(time*1.4));
+ ctx.translate(-492,-1056);
+ stems.forEach(stem=>grow(stem,age));
+ tendrils(age);
+ bouquets.forEach((f,i)=>flower(f,age,i));
+ ctx.restore();
+ butterfly(age);
+ ctx.restore();
+ dedication(age);
+}
+// A spiral grows outward from the point where the butterfly touches down.
+function tendrils(age){
+ const alpha=smooth((age-5.55)/.32)*(1-smooth((age-7.25)/1.45));
+ if(!alpha)return;
+ ctx.save();
+ ctx.translate(492,541);
+ ctx.globalAlpha=alpha;
+ for(let j=0;j<10;j++){
+   ctx.rotate(Math.PI/5);
+   ctx.fillStyle=j%2?'#fff5d4':'#edb442';
+   const end=smooth((age-5.55-j*.032)/1.14);
+   for(let i=0;i<130*end;i++){
+     const t=i/130,r=(j%2?143:109)*(1-t)**1.6;
+     const angle=7*t;
+     const x=15+125*t+(j%2?143:109)-r*Math.cos(angle);
+     const y=r*Math.sin(angle);
+     ctx.fillRect(x,y,4,4);
+     if(i%4===0)ctx.fillRect(x+7*Math.sin(i),y+9*Math.cos(i),3,3);
+   }
+ }
+ ctx.restore();
+}
+function flight(age){
+ const approach=smooth((age-1.65)/3.95);
+ const away=smooth((age-6.65)/2.65);
+ const circle=Math.max(0,age-9.3);
+ return [1060-568*approach+5.7*Math.sin(age*.7)*approach*(1-away)+away*(320*Math.cos(circle*.62)+32*Math.sin(circle*2)),
+   -80+617*approach+Math.sin(approach*12)*45*(1-approach)
+   +away*(-251+160*Math.sin(circle*1.24)+36*Math.sin(circle*2.7))];
+}
+// Each square uses the same six-unit spacing as the lily petals.
+const butterflyColors={d:'814213',a:'cd7210',g:'ffb41b',y:'ffdc58',w:'fff5b9'};
+function pixelSprite(rows){
+ const dots=[];
+ rows.forEach((row,y)=>[...row].forEach((key,x)=>{
+   if(key!=='.')dots.push([x,y,butterflyColors[key]]);
+ }));
+ return sprite(dots,Math.max(...rows.map(row=>row.length))*6,rows.length*6,0,0);
+}
+// Side view, with both wings hinged just behind the head.
+const wing=pixelSprite([
+ '............ddd',
+ '..........ddwwd',
+ '.........dwyydw',
+ '........dygygdd',
+ '.......dygagywd',
+ '......dyggagdwd',
+ '.....dyggaggydd',
+ '....daggyagawd',
+ '...daggyaggdd',
+ '..daggyaggaadddd',
+ '.daggygaaddygywd',
+ '.daggaddyggagydw',
+ 'daaddygggaagawd',
+ 'daggggaagygydd',
+ 'daaaagggawdd',
+ '.ddddddddd'
+]);
+const body=pixelSprite([
+ 'w..w',
+ '.y.y',
+ '..aa',
+ '...ad',
+ '...wdd',
+ '...daggaaaaaaggy',
+ '....dddaaaaadd',
+ '......dd'
+]);
+function butterfly(age){
+ if(age<1.65 || reduced.matches)return;
+ ctx.save();
+ for(let i=1;i<46;i++){
+   const [x,y]=flight(age-i*.015);
+   ctx.globalAlpha=(1-i/46)*.8;
+   ctx.fillStyle='#ffe8aa';
+   ctx.fillRect(x+66+Math.sin(i*7)*i*.64,y+Math.cos(i*5)*i*.56,3,3);
+ }
+ const [x,y]=flight(age);
+ const perched=smooth((age-4.9)/.7)*(1-smooth((age-6.65)/.6));
+ ctx.translate(x,y-9);
+ ctx.rotate(.09+.11*Math.sin(age*2)*(1-perched));
+ const beat=.5+.5*Math.cos(age*15);
+ for(const far of [true,false]){
+   ctx.save();
+   ctx.translate(16,0);
+   ctx.globalAlpha=far ? .72:1;
+   const spread=beat*(1-.65*perched);
+   ctx.rotate(far ? -.26-.7*spread : -.08+.46*spread);
+   ctx.scale(far ? .82:1,1-.4*spread);
+   ctx.drawImage(wing,-4,-88);
+   ctx.restore();
+ }
+ ctx.globalAlpha=1;
+ ctx.drawImage(body,-24,-34);
+ ctx.restore();
+}
+let start=performance.now(),request;
+function frame(now){
+ draw(now);
+ if(!reduced.matches)request=requestAnimationFrame(frame);
+}
+function replay(){start=performance.now();draw(start)}
+document.querySelector('.bouquet button').onclick=replay;
+const envelope=document.querySelector('.toggle');
+envelope.onclick=()=>{
+ const opening=envelope.getAttribute('aria-expanded')==='false';
+ envelope.parentElement.classList.toggle('open',opening);
+ envelope.textContent=opening?'close letter':'';
+ if(opening)document.querySelector('#note').scrollTop=0;
+ envelope.setAttribute('aria-expanded',String(opening));
+ envelope.setAttribute('aria-label',opening?'Close letter':'Open letter');
+ document.querySelector('#note').setAttribute('aria-hidden',String(!opening));
+ if(opening)envelope.closest('section').scrollIntoView({
+   block:'center',behavior:reduced.matches?'instant':'smooth'
+ });
+};
+let pendingResize;
+window.addEventListener('resize',()=>{
+ if(pendingResize)return;
+ pendingResize=requestAnimationFrame(now=>{
+   pendingResize=0;
+   resize();
+   if(reduced.matches)draw(now);
+ });
+});
+reduced.onchange=()=>{cancelAnimationFrame(request);frame(performance.now())};
+frame(start);
+CAT_ANIMATION
+</script>
+</html>
+
+
+
+
+
