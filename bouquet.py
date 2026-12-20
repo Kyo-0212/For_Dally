@@ -105,7 +105,12 @@ out = root/'public'
 out.mkdir(exist_ok=True)
 
 page = (root/'card.html').read_text(encoding='utf8')
-(out/'index.html').write_text(page.replace('BOUQUET_DATA',json.dumps(layers))
-                              .replace('CAT_ANIMATION',(root/'kitten.js').read_text(encoding='utf8'))
-                              .replace('RECIPIENT',escape(NAME)),encoding='utf8')
-
+# Opening the source template forwards to the built card. Only run JS after substitution.
+page = page.replace('<meta http-equiv="refresh" content="0;url=public/index.html">', '')
+before, source = page.split('<script type="text/template">', 1)
+script, after = source.split('</script>', 1)
+script = script.replace('BOUQUET_DATA', json.dumps(layers))
+script = script.replace('CAT_ANIMATION', (root/'kitten.js').read_text(encoding='utf8'))
+(out/'animation.js').write_text(script, encoding='utf8')
+page = before + '<script src="animation.js"></script>' + after
+(out/'index.html').write_text(page.replace('RECIPIENT', escape(NAME)), encoding='utf8')

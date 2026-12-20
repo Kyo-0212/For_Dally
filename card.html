@@ -1,13 +1,15 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=public/index.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flowers for RECIPIENT</title>
 <style>
 body{margin:0;background:radial-gradient(ellipse at 50% 43%,#242012 0%,#100e15 44%,#07070c 85%);color:#fff3eb;background-attachment:fixed;text-align:center;font-family:Georgia,serif}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative}
-.bouquet{height:100vh;height:100dvh}
+.bouquet{position:relative;height:100vh;height:100dvh}
 .letter{min-height:100vh;min-height:100svh;display:grid;place-items:center}
 .envelope{
  position:relative;width:min(84vw,520px,58svh);height:auto;aspect-ratio:1.56;
@@ -50,7 +52,7 @@ main{position:relative}
  background:radial-gradient(circle at 35% 25%,#ffde84,#c27a18 65%,#ffcb56);
  box-shadow:0 3px 6px #67340066,inset 0 0 0 3px #efb946;
  transition:opacity .22s 1.6s}
-.seal svg{width:72%;margin:14%;fill:#985514;filter:drop-shadow(0 1px 0 #ffe193)}
+.seal img{width:72%;margin:14%;fill:#985514;filter:drop-shadow(0 1px 0 #ffe193)}
 .hint{top:114%;width:100%;font:italic 19px Georgia,serif;color:#ffe6ad;
  transition:opacity .25s 1.45s}
 .envelope.open{transform:translateY(65%);transition-delay:.45s}
@@ -65,26 +67,51 @@ button:focus-visible{outline:1px dashed gold;outline-offset:-3px}
 #playground{position:fixed;bottom:0;left:0;width:100%;pointer-events:none;image-rendering:pixelated}
 #pet{position:fixed;bottom:0;left:0;touch-action:manipulation;min-height:44px}
 #pet[hidden]{display:none}
+body.waiting{overflow:hidden}
+#begin{position:fixed;inset:0;z-index:6;color:#ffedc1;font:italic clamp(26px,6vw,46px) Georgia,serif;text-shadow:0 0 22px #ffbf5366}
+#begin small{display:block;margin-top:24px;font:15px Georgia,serif;letter-spacing:2px;color:#ffcf85}
+#music{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;
+ border:1px solid #edcb8855;border-radius:50%;background:#16121dcc;color:#ffda8e;z-index:5;font-size:16px}
+#begin[hidden],#music[hidden]{display:none}
+#scrollCue{position:absolute;right:clamp(16px,6vw,90px);
+ bottom:max(4vh,env(safe-area-inset-bottom));width:48px;height:54px;
+ opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+#scrollCue.ready{opacity:.88;visibility:visible;transition:opacity 1.2s}
+#scrollCue img{width:36px;filter:drop-shadow(0 0 5px #ffbe45a6)}
+@media(prefers-reduced-motion:no-preference){
+ #scrollCue.ready img{animation:drift 2.8s ease-in-out infinite}
+ @keyframes drift{0%,100%{transform:translateY(-3px);opacity:.7}50%{transform:translateY(4px);opacity:1}}
+}
 </style>
+</head>
+<body class="waiting">
+<audio id="song" loop preload="metadata" src="fallingforyou.mp3"></audio>
+<button id="begin">A little something for you<small>&#9834; &nbsp; Tap to begin</small></button>
+<button hidden id="music" aria-label="Play music" title="The 1975 &mdash; fallingforyou">&#9654;</button>
+
 <canvas id="sky"></canvas>
-<main>
-<section class="bouquet" aria-label="for dally"><button aria-label="Replay the blooming golden lilies"><canvas id="flowers"></canvas></button></section>
+<main inert>
+<section class="bouquet" aria-label="for dally"><button aria-label="Replay the blooming golden lilies"><canvas id="flowers"></canvas></button>
+<button id="scrollCue" aria-label="Scroll down to the letter">
+ <img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiM5ODU1MTQiIHZpZXdCb3g9IjAgMCAzNiA0MiIgYXJpYS1oaWRkZW49InRydWUiPgogIDxwYXRoIGZpbGw9IiNmZmYyYjgiIGQ9Ik0xOCAzIFExOSAxMSAyNCAxMiBRMTkgMTMgMTggMjEgUTE3IDEzIDEyIDEyIFExNyAxMSAxOCAzIi8+CiAgPHBhdGggZD0iTTcgMjMgMTggMzMgMjkgMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZGQ4OSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogPC9zdmc+">
+</button></section>
 <section class="letter" aria-label="Letter">
  <div class="envelope">
   <button class="toggle" aria-label="Open letter" aria-expanded="false" aria-controls="note"></button>
   <div class="paper">
    <article class="message" id="note" tabindex="0" aria-label="Letter from Paoo" aria-hidden="true">
     <p><strong>My dearest Dally,</strong></p>
-    <p>If I could give you flowers every day, I would. But for now, I made you something that will never wilt, in the color you've always loved.</p>
-    <p>I'm grateful that life has given us another chance to find our way back to each other. I know we're still figuring things out, and that's okay. There's no need to rush something we both want to make right. I hope we continue to grow, understand, and choose each other a little more every day.</p>
-    <p>So here's a little corner of the universe I made just for you&mdash;with your flowers, the stars, and our nanaboo.</p>
-    <p>May it always remind you that somewhere in this world, someone finds joy in loving you, even in the smallest ways.</p>
-    <p><strong>Always,<br>Paoo</strong></p>
+    <p>If I could give you flowers every day, I would. But until then, I made you something that time cannot wither, in the color you've always loved.</p>
+    <p>I chose <em>fallingforyou</em> because it holds a little piece of our beginning. It was the song playing the very first time I shared a piece of us with the world. Even now, whenever I hear its opening notes, I find myself back in Pasonanca, walking beside you with yellow petals scattered beneath our feet. What once was just a song has become a place in time I can always return to. And perhaps that's the beauty of it&mdash;after everything we've been through, I still find myself falling for you, only this time with a deeper understanding of what it means to love you.</p>
+    <p>I'm grateful that, somewhere along the way, life allowed our paths to meet again. We may still be learning how to find our footing, but there is no need to hurry something we both wish to get right. I'd rather take a thousand little steps with you than rush toward a destination we're not yet ready for. May we continue to grow, understand, and gently choose each other through all the seasons of becoming.</p>
+    <p>So here's a little corner of the universe I made just for you&mdash;with flowers that never wilt, stars that never lose their light, and, of course, our Nanaboo.</p>
+    <p>Whenever you find yourself here, I hope you're reminded that somewhere in this vast and ever-changing world, there is someone who finds extraordinary joy in the ordinary act of loving you.</p>
+    <p><strong>Always,</strong><br>Paoo</p>
    </article>
   </div>
   <span class="pocket"></span>
   <span class="flap"><span class="seal">
-   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 5 16C-3 6 10 0 16 9 22 0 35 6 27 16Z"/></svg>
+   <img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiM5ODU1MTQiIHZpZXdCb3g9IjAgMCAzMiAzMiIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik0xNiAyNyA1IDE2Qy0zIDYgMTAgMCAxNiA5IDIyIDAgMzUgNiAyNyAxNloiLz48L3N2Zz4=">
   </span></span>
   <span class="hint">tap to open</span>
  </div>
@@ -92,7 +119,7 @@ button:focus-visible{outline:1px dashed gold;outline-offset:-3px}
 </main>
 <canvas id="playground" aria-hidden="true"></canvas>
 <button hidden id="pet" aria-label="Pet the cat"></button>
-<script>
+<script type="text/template">
 function smooth(value){
  const t=Math.max(0,Math.min(1,value));
  return t*t*(3-2*t);
@@ -125,6 +152,66 @@ function resize(){
    if(canvas.height!==h)canvas.height=h;
  }
  stars.setTransform(scale,0,0,scale,0,0);
+}
+// Timed to the sustained vocal before the first chorus of fallingforyou.
+const showerStart=61.2;
+const meteors=Array.from({length:32},(_,i)=>{
+ const u=i/31;
+ return {
+   delay:5.55*(u+.065*Math.sin(u*Math.PI*2)),
+   x:.19+((i*.618+.5)%1)*1.02,y:-.07+((i*.382+i*i*.071+.12)%1)*.84,
+   duration:1.25+.75*((i*.731)%1),angle:.49+.2*Math.sin(i*7),
+   size:i%6===0?1.45:.55+.5*((i*.47)%1)
+ };
+});
+function fallingStars(seconds){
+ const t=seconds-showerStart;
+ if(reduced.matches || t<0 || t>7.55)return;
+ const span=Math.min(viewWidth,viewHeight);
+ stars.save();
+ stars.globalCompositeOperation='lighter';
+ for(const m of meteors){
+   const u=(t-m.delay)/m.duration;
+   if(u<=0||u>=1)continue;
+   const strength=smooth(u/.16)*smooth((1-u)/.31);
+   const distance=span*(.52+.23*m.size);
+   const length=distance*Math.min(.36,u);
+   const dx=Math.cos(m.angle),dy=-Math.sin(m.angle);
+   const x=m.x*viewWidth-dx*distance*u;
+   const y=m.y*viewHeight-dy*distance*u;
+   stars.save();
+   stars.translate(x,y);
+   stars.rotate(-m.angle);
+   stars.globalAlpha=strength;
+   const trail=stars.createLinearGradient(0,0,length,0);
+   trail.addColorStop(0,'#fff7b9');
+   trail.addColorStop(.28,'#ffd442bb');
+   trail.addColorStop(1,'#ffb72700');
+   stars.fillStyle=trail;
+   stars.beginPath();stars.moveTo(0,-m.size);stars.lineTo(length,0);
+   stars.lineTo(0,m.size);stars.fill();
+   // Flecks linger and drift away from the path behind the head.
+   for(let j=1;j<=24;j++){
+     const f=(u*4+j*.618)%1;
+     if(f*.36>u)continue;
+     stars.globalAlpha=strength*(1-f)*(.55+.45*Math.sin(j*7+t*8));
+     stars.fillStyle='#ffda68';
+     stars.fillRect(f*distance*.36,Math.sin(j*39)*f*14,1.6,1.6);
+   }
+   stars.rotate(m.angle);
+   stars.globalAlpha=strength;
+   stars.fillStyle='#fff6b2';
+   stars.shadowColor='#ffbd26';stars.shadowBlur=9*m.size;
+   const r=m.size*(5+Math.sin(t*9));
+   stars.beginPath();
+   for(let k=0;k<8;k++){
+     const radius=k%2?r*.22:r;
+     stars.lineTo(radius*Math.cos(k*Math.PI/4),radius*Math.sin(k*Math.PI/4));
+   }
+   stars.closePath();stars.fill();
+   stars.restore();
+ }
+ stars.restore();
 }
 function nightSky(time){
  stars.clearRect(0,0,viewWidth,viewHeight);
@@ -284,6 +371,15 @@ for(let y=4;y<220;y+=8){
      sparks.push([x,y,rand()*6.28,11.4+x*.0013+rand()*.65]);
  }
 }
+const cue=document.querySelector('#scrollCue');
+let cueTimer,letteringDone=false;
+function updateCue(){
+ cue.classList.toggle('ready',letteringDone && window.scrollY<10);
+}
+addEventListener('scroll',updateCue,{passive:true});
+cue.onclick=()=>document.querySelector('.letter').scrollIntoView({
+ behavior:reduced.matches?'instant':'smooth'
+});
 function dedication(age){
  if(age<11.4)return;
  const w=ctx.canvas.width,h=ctx.canvas.height;
@@ -294,6 +390,9 @@ function dedication(age){
  ctx.scale(size/800,size/800);
  ctx.translate(-400,-110);
  const finish=smooth((age-15.1)/1.15);
+ if(finish===1 && !cueTimer){
+   cueTimer=setTimeout(()=>{letteringDone=true;updateCue()},3000);
+ }
  ctx.fillStyle='#ffdf95';
  if(finish<1){
    for(const [x,y,p,start] of sparks){
@@ -316,13 +415,33 @@ function dedication(age){
  ctx.drawImage(inscription,0,0);
  ctx.restore();
 }
+const bouquetSpeed=0.8;
+const firstVocal=21.9, landingAge=5.6;
+let followIntro=true;
+function bouquetClock(now){
+ // Follow the audio through the landing, then let the flowers continue
+ // independently so looping the music won't restart the card.
+ if(followIntro){
+   start=now-song.currentTime*1000;
+   if(song.currentTime>=firstVocal || song.error)followIntro=false;
+ }
+ const seconds=Math.max(0,(now-start)/1000);
+ const approachStart=4;
+ if(seconds<approachStart)return seconds*bouquetSpeed;
+ if(seconds<firstVocal){
+   const progress=(seconds-approachStart)/(firstVocal-approachStart);
+   return approachStart*bouquetSpeed+(landingAge-approachStart*bouquetSpeed)*progress;
+ }
+ return landingAge+(seconds-firstVocal)*bouquetSpeed;
+}
 function draw(now){
  if(!zoom)return;
- const time=reduced.matches?0:(now-start)/2000;
- const elapsed=reduced.matches?20:Math.max(0,(now-start)/1000);
+ const elapsed=reduced.matches?20:bouquetClock(now);
+ const time=reduced.matches?0:(now-start)*bouquetSpeed/2000;
  const duration=Math.min(.87,extension/610);
  const age=elapsed<2 ? 2*(elapsed-duration)/(2-duration) : elapsed;
  nightSky(time);
+ fallingStars(song.currentTime);
  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
  ctx.save();
  const scale=zoom*ctx.canvas.width/viewWidth;
@@ -339,7 +458,7 @@ function draw(now){
  tendrils(age);
  bouquets.forEach((f,i)=>flower(f,age,i));
  ctx.restore();
- butterfly(age);
+ butterfly(age,time);
  ctx.restore();
  dedication(age);
 }
@@ -365,13 +484,16 @@ function tendrils(age){
  }
  ctx.restore();
 }
-function flight(age){
- const approach=smooth((age-1.65)/3.95);
+function flight(age,time){
+ const u=smooth((age-3.2)/(landingAge-3.2));
  const away=smooth((age-6.65)/2.65);
  const circle=Math.max(0,age-9.3);
- return [1060-568*approach+5.7*Math.sin(age*.7)*approach*(1-away)+away*(320*Math.cos(circle*.62)+32*Math.sin(circle*2)),
-   -80+617*approach+Math.sin(approach*12)*45*(1-approach)
-   +away*(-251+160*Math.sin(circle*1.24)+36*Math.sin(circle*2.7))];
+ const enter=smooth((age-1.65)/1.55);
+ const sway=5.7*Math.sin(time*1.4);
+ const x=1060-568*enter+enter*280*Math.cos(3*Math.PI*u)*(1-u*u);
+ const y=-80+295*enter+322*u+95*Math.sin(4*Math.PI*u);
+ return [x+sway*(1-away)+away*(320*Math.cos(circle*.62)+32*Math.sin(circle*2)),
+         y+away*(-251+160*Math.sin(circle*1.24)+36*Math.sin(circle*2.7))];
 }
 // Each square uses the same six-unit spacing as the lily petals.
 const butterflyColors={d:'814213',a:'cd7210',g:'ffb41b',y:'ffdc58',w:'fff5b9'};
@@ -411,20 +533,20 @@ const body=pixelSprite([
  '....dddaaaaadd',
  '......dd'
 ]);
-function butterfly(age){
+function butterfly(age,time){
  if(age<1.65 || reduced.matches)return;
  ctx.save();
  for(let i=1;i<46;i++){
-   const [x,y]=flight(age-i*.015);
+   const [x,y]=flight(age-i*(age<landingAge ? .003:.015),time-i*.008);
    ctx.globalAlpha=(1-i/46)*.8;
    ctx.fillStyle='#ffe8aa';
    ctx.fillRect(x+66+Math.sin(i*7)*i*.64,y+Math.cos(i*5)*i*.56,3,3);
  }
- const [x,y]=flight(age);
+ const [x,y]=flight(age,time);
  const perched=smooth((age-4.9)/.7)*(1-smooth((age-6.65)/.6));
  ctx.translate(x,y-9);
- ctx.rotate(.09+.11*Math.sin(age*2)*(1-perched));
- const beat=.5+.5*Math.cos(age*15);
+ ctx.rotate(.09+.11*Math.sin(time*4)*(1-perched));
+ const beat=.5+.5*Math.cos(time*30);
  for(const far of [true,false]){
    ctx.save();
    ctx.translate(16,0);
@@ -440,11 +562,45 @@ function butterfly(age){
  ctx.restore();
 }
 let start=performance.now(),request;
+const song=document.querySelector('#song');
+const music=document.querySelector('#music');
+const begin=document.querySelector('#begin');
+function updateMusic(){
+ music.textContent=song.paused?'\u25b6':'\u275a\u275a';
+ music.setAttribute('aria-label',song.paused?'Play music':'Pause music');
+}
+song.onplay=song.onpause=updateMusic;
+function playMusic(){
+ song.play().catch(()=>{if(song.paused)followIntro=false;updateMusic();music.title='Tap to retry music'});
+}
+music.onclick=()=>song.paused?playMusic():song.pause();
+begin.onclick=()=>{
+ playMusic();
+ begin.hidden=true;
+ music.hidden=false;
+ document.body.classList.remove('waiting');
+ document.querySelector('main').inert=false;
+ window.scrollTo(0,0);
+ resize();
+ cancelAnimationFrame(request);
+ start=performance.now();
+ frame(start);
+};
 function frame(now){
- draw(now);
+ if(begin.hidden)draw(now);
+ else nightSky(reduced.matches?0:now/2000);
  if(!reduced.matches)request=requestAnimationFrame(frame);
 }
-function replay(){start=performance.now();draw(start)}
+function replay(){
+ clearTimeout(cueTimer);
+ cueTimer=null;
+ letteringDone=false;
+ updateCue();
+ start=performance.now();
+ followIntro=!song.paused && !song.error;
+ if(followIntro)song.currentTime=0;
+ draw(start);
+}
 document.querySelector('.bouquet button').onclick=replay;
 const envelope=document.querySelector('.toggle');
 envelope.onclick=()=>{
@@ -465,13 +621,14 @@ window.addEventListener('resize',()=>{
  pendingResize=requestAnimationFrame(now=>{
    pendingResize=0;
    resize();
-   if(reduced.matches)draw(now);
+   if(reduced.matches)frame(now);
  });
 });
 reduced.onchange=()=>{cancelAnimationFrame(request);frame(performance.now())};
 frame(start);
 CAT_ANIMATION
 </script>
+</body>
 </html>
 
 
